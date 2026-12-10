@@ -1,0 +1,2429 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tur Virtual Sinematik — Pondok Pesantren Modern Nurul Hijrah (Kampung Dukuh, Jakarta Timur)</title>
+    <meta
+      name="description"
+      content="Tur virtual interaktif Pondok Pesantren Modern Nurul Hijrah (MTs & MA) di Jl. Penggilingan Baru I Dalam No. 43 / III, Kampung Dukuh, Kramat Jati, Jakarta Timur."
+    />
+    <meta
+      property="og:title"
+      content="Tur Virtual Sinematik — Pondok Pesantren Modern Nurul Hijrah"
+    />
+    <meta
+      property="og:description"
+      content="Jelajahi Asrama Santri, Masjid & Majelis Kitab Kuning, Gedung MTs/MA & Lab, serta Pendopo & Lapangan Olahraga di Kampung Dukuh, Jakarta Timur."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #f5f2eb;
+        --bg-emerald-dark: #143625;
+        --text-primary: #1e1e1e;
+        --text-secondary: #57534e;
+        --accent-sage: #25573d;
+        --accent-deep: #143625;
+        --accent-gold: #c8a96e;
+        --glass-dark: rgba(16, 42, 29, 0.84);
+        --glass-light: rgba(245, 242, 235, 0.92);
+        --border-glass-dark: rgba(245, 242, 235, 0.2);
+        --border-glass-light: rgba(20, 54, 37, 0.14);
+        --font-display: 'Playfair Display', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--bg-cream);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent-deep);
+        outline-offset: 3px;
+      }
+
+      /* 1. Cinematic Preloader Curtain */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at 30% 20%, #1d4c35 0%, #143625 62%, #0d2418 100%);
+        color: #f5f2eb;
+        will-change: transform;
+      }
+
+      .preloader[hidden] {
+        display: none;
+      }
+
+      .preloader-inner {
+        width: min(100%, 460px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .preloader-calligraphy {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--accent-gold);
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+      }
+
+      .preloader-title {
+        margin: 0 0 28px;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2.15rem);
+        font-weight: 600;
+        line-height: 1.2;
+        color: #faf8f3;
+        text-wrap: balance;
+      }
+
+      .preloader-track {
+        width: 100%;
+        height: 2px;
+        background-color: rgba(244, 241, 234, 0.16);
+        border-radius: 9999px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+
+      .preloader-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent-sage), var(--accent-gold));
+        border-radius: 9999px;
+      }
+
+      .preloader-meta {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        color: rgba(244, 241, 234, 0.72);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main Tour Viewport */
+      .tour-viewport {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        background-color: var(--bg-cream);
+        perspective: 1200px;
+      }
+
+      /* Floating Dust Particles Canvas */
+      .dust-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 22;
+        pointer-events: none;
+      }
+
+      /* Warm Light Flare Portal Transition Layer */
+      .light-flare {
+        position: fixed;
+        inset: -20%;
+        z-index: 38;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(255, 248, 231, 0.95) 0%,
+          rgba(235, 214, 173, 0.55) 32%,
+          rgba(74, 107, 83, 0.12) 64%,
+          transparent 85%
+        );
+        mix-blend-mode: screen;
+      }
+
+      /* Persistent Top Bar */
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 26px;
+        pointer-events: none;
+      }
+
+      .top-bar::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 -42px 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(244, 241, 234, 0.68) 0%,
+          rgba(244, 241, 234, 0.22) 56%,
+          transparent 100%
+        );
+        z-index: -1;
+        pointer-events: none;
+        transition: opacity 400ms var(--ease-out);
+      }
+
+      .tour-viewport.is-detail-mode .top-bar::before {
+        background: linear-gradient(
+          to bottom,
+          rgba(16, 22, 18, 0.65) 0%,
+          rgba(16, 22, 18, 0.2) 58%,
+          transparent 100%
+        );
+      }
+
+      .top-left-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        pointer-events: auto;
+        flex-wrap: wrap;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        background: var(--glass-light);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border-glass-light);
+        padding: 10px 18px;
+        min-height: 44px;
+        border-radius: 9999px;
+        box-shadow: 0 8px 24px rgba(30, 30, 30, 0.08);
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .back-btn,
+      .ambiance-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border-glass-dark);
+        background: var(--glass-dark);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 10px 16px;
+        min-height: 44px;
+        border-radius: 9999px;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+        transition:
+          background-color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out),
+          transform 180ms var(--ease-out);
+      }
+
+      .back-btn:hover,
+      .ambiance-btn:hover {
+        background-color: var(--accent-sage);
+      }
+
+      .ambiance-btn[aria-pressed='true'] {
+        background-color: #2f3b49;
+        border-color: rgba(200, 173, 127, 0.55);
+        color: #f6e7c8;
+      }
+
+      .back-btn[hidden],
+      .ambiance-btn[hidden],
+      .brand-lockup[hidden] {
+        display: none;
+      }
+
+      .psb-top-btn {
+        appearance: none;
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid var(--accent-deep);
+        background-color: var(--accent-deep);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 10px 20px;
+        min-height: 44px;
+        border-radius: 9999px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 10px 26px rgba(34, 50, 39, 0.24);
+        transition:
+          background-color 180ms var(--ease-out),
+          transform 180ms var(--ease-out);
+      }
+
+      .psb-top-btn:hover {
+        background-color: var(--accent-sage);
+        border-color: var(--accent-sage);
+        transform: translateY(-1px);
+      }
+
+      /* 2. Campus Main Map Layer (with 3D Depth Parallax) */
+      .campus-stage {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        overflow: hidden;
+      }
+
+      .campus-zoom-wrapper {
+        position: absolute;
+        inset: 0;
+        will-change: transform, opacity, filter;
+      }
+
+      .campus-parallax {
+        position: absolute;
+        inset: 0;
+        transform: scale(1.08);
+        will-change: transform;
+      }
+
+      .campus-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .campus-image {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .campus-vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 14;
+        background: radial-gradient(
+          ellipse 80% 76% at 50% 50%,
+          rgba(244, 241, 234, 0) 56%,
+          rgba(244, 241, 234, 0.32) 100%
+        );
+      }
+
+      /* 3. Hotspot Pins & Pulsing Radar Rings */
+      .hotspot-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+      }
+
+      .hotspot-pin {
+        appearance: none;
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+        border: none;
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-sans);
+        z-index: 2;
+      }
+
+      .pin-node {
+        position: relative;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .pin-radar,
+      .pin-radar-secondary {
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(74, 107, 83, 0.65);
+        background-color: rgba(74, 107, 83, 0.22);
+        animation: radarPulse 2.6s var(--ease-out) infinite;
+        pointer-events: none;
+      }
+
+      .pin-radar-secondary {
+        animation-delay: 1.3s;
+      }
+
+      .pin-core {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background-color: var(--accent-sage);
+        border: 3px solid #ffffff;
+        box-shadow: 0 4px 14px rgba(20, 29, 23, 0.42);
+        transition:
+          transform 200ms var(--ease-out),
+          background-color 200ms var(--ease-out);
+      }
+
+      .pin-label {
+        position: absolute;
+        top: 50%;
+        left: calc(100% - 4px);
+        transform: translateY(-50%);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 9999px;
+        background: rgba(250, 248, 243, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(30, 30, 30, 0.14);
+        color: var(--text-primary);
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 10px 26px rgba(30, 30, 30, 0.16);
+        transition:
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out),
+          border-color 180ms var(--ease-out);
+      }
+
+      .hotspot-pin.label-left .pin-label {
+        left: auto;
+        right: calc(100% - 4px);
+      }
+
+      .pin-num {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent-sage);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hotspot-pin:hover .pin-core,
+      .hotspot-pin:focus-visible .pin-core {
+        transform: scale(1.2);
+        background-color: var(--accent-deep);
+      }
+
+      .hotspot-pin:hover .pin-label,
+      .hotspot-pin:focus-visible .pin-label {
+        background-color: var(--accent-deep);
+        border-color: var(--accent-deep);
+        color: #ffffff;
+      }
+
+      .hotspot-pin:hover .pin-num,
+      .hotspot-pin:focus-visible .pin-num {
+        color: #cfe0d3;
+      }
+
+      @keyframes radarPulse {
+        0% {
+          transform: scale(0.75);
+          opacity: 0.85;
+        }
+        80% {
+          transform: scale(2.25);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(2.25);
+          opacity: 0;
+        }
+      }
+
+      /* Floating Hover Preview Tooltip Card */
+      .hover-tooltip {
+        position: fixed;
+        z-index: 42;
+        width: 268px;
+        background: rgba(21, 30, 24, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        padding: 10px;
+        color: #f7f4ed;
+        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.34);
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        will-change: transform, opacity;
+      }
+
+      .hover-tooltip.is-visible {
+        visibility: visible;
+      }
+
+      .tooltip-thumb {
+        width: 100%;
+        height: 122px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+        margin-bottom: 10px;
+        background-color: #26342a;
+      }
+
+      .tooltip-title {
+        margin: 0 0 4px;
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .tooltip-copy {
+        margin: 0;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: rgba(247, 244, 237, 0.84);
+      }
+
+      /* 4. Interior Detail View Layer */
+      .detail-view {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .detail-view.is-open {
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .detail-parallax {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+      }
+
+      .detail-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+
+      .detail-image {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        will-change: transform, opacity, filter;
+        transition: filter 700ms var(--ease-out);
+      }
+
+      /* Day vs Night Ambiance Filter */
+      .detail-view.is-night .detail-image {
+        filter: brightness(0.62) contrast(1.08) saturate(0.88) hue-rotate(-8deg);
+      }
+
+      .night-ambiance-overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background:
+          radial-gradient(
+            circle at 72% 34%,
+            rgba(255, 198, 118, 0.22) 0%,
+            transparent 48%
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(12, 20, 34, 0.44) 0%,
+            rgba(18, 22, 28, 0.28) 100%
+          );
+        transition: opacity 700ms var(--ease-out);
+      }
+
+      .detail-view.is-night .night-ambiance-overlay {
+        opacity: 1;
+      }
+
+      .detail-scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to top,
+            rgba(12, 18, 14, 0.72) 0%,
+            rgba(12, 18, 14, 0.16) 44%,
+            rgba(12, 18, 14, 0.22) 100%
+          ),
+          radial-gradient(
+            circle at 18% 82%,
+            rgba(12, 18, 14, 0.52) 0%,
+            transparent 58%
+          );
+      }
+
+      /* 5. Sub-Hotspots inside the Room */
+      .subhotspot-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 32;
+      }
+
+      .subhotspot-pin {
+        appearance: none;
+        position: absolute;
+        transform: translate(-50%, -50%);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        background: rgba(20, 29, 23, 0.72);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #ffffff;
+        border-radius: 9999px;
+        padding: 7px 13px 7px 9px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-sans);
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+        transition:
+          background-color 180ms var(--ease-out),
+          transform 180ms var(--ease-out),
+          border-color 180ms var(--ease-out);
+      }
+
+      .subhotspot-pin:hover,
+      .subhotspot-pin.is-selected {
+        background-color: var(--accent-sage);
+        border-color: #ffffff;
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+
+      .subhotspot-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background-color: var(--accent-gold);
+        border: 2px solid #ffffff;
+        flex-shrink: 0;
+      }
+
+      .subhotspot-bubble {
+        position: fixed;
+        z-index: 44;
+        width: min(calc(100vw - 32px), 290px);
+        background: rgba(250, 248, 243, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(30, 30, 30, 0.14);
+        border-radius: 14px;
+        padding: 14px 16px;
+        color: var(--text-primary);
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+      }
+
+      .subhotspot-bubble[hidden] {
+        display: none;
+      }
+
+      .bubble-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .bubble-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--accent-deep);
+      }
+
+      .bubble-close {
+        appearance: none;
+        border: none;
+        background: rgba(30, 30, 30, 0.08);
+        color: var(--text-primary);
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+
+      .bubble-copy {
+        margin: 0;
+        font-size: 0.835rem;
+        line-height: 1.5;
+        color: var(--text-secondary);
+      }
+
+      /* Staggered Glassmorphism Info Card (Bottom-Left, safely above Floating Dock) */
+      .detail-card {
+        position: absolute;
+        left: 26px;
+        bottom: 92px;
+        z-index: 35;
+        width: min(calc(100vw - 52px), 445px);
+        background: var(--glass-dark);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-glass-dark);
+        border-radius: 20px;
+        padding: 22px 24px;
+        color: #f7f4ed;
+        box-shadow: 0 26px 56px rgba(0, 0, 0, 0.36);
+      }
+
+      .detail-kicker {
+        margin: 0 0 6px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: #c2d8c7;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .detail-title {
+        margin: 0 0 10px;
+        font-family: var(--font-display);
+        font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+        font-weight: 600;
+        line-height: 1.18;
+        color: #ffffff;
+        text-wrap: balance;
+      }
+
+      .detail-desc {
+        margin: 0 0 14px;
+        font-size: 0.89rem;
+        line-height: 1.58;
+        color: rgba(247, 244, 237, 0.88);
+      }
+
+      .detail-highlights {
+        list-style: none;
+        margin: 0;
+        padding: 12px 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+      }
+
+      .detail-highlights li {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        font-size: 0.8rem;
+        line-height: 1.38;
+        color: #f4f1ea;
+      }
+
+      .detail-highlights svg {
+        width: 14px;
+        height: 14px;
+        margin-top: 2px;
+        color: #a9cdb2;
+        flex-shrink: 0;
+      }
+
+      /* 6. Bottom Floating Dock (macOS-style Navigation) */
+      .floating-dock {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        z-index: 55;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        max-width: calc(100vw - 24px);
+        overflow-x: auto;
+        scrollbar-width: none;
+        background: rgba(250, 247, 240, 0.88);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(30, 30, 30, 0.14);
+        border-radius: 9999px;
+        box-shadow: 0 16px 40px rgba(20, 29, 23, 0.2);
+      }
+
+      .floating-dock::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tour-viewport.is-detail-mode .floating-dock {
+        background: rgba(20, 29, 23, 0.82);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .dock-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-sans);
+        font-size: 0.83rem;
+        font-weight: 600;
+        padding: 9px 15px;
+        min-height: 40px;
+        border-radius: 9999px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          background-color 180ms var(--ease-out),
+          color 180ms var(--ease-out),
+          transform 180ms var(--ease-out);
+      }
+
+      .tour-viewport.is-detail-mode .dock-btn {
+        color: rgba(244, 241, 234, 0.8);
+      }
+
+      .dock-btn:hover {
+        background-color: rgba(74, 107, 83, 0.14);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+      }
+
+      .tour-viewport.is-detail-mode .dock-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+
+      .dock-btn.is-active {
+        background-color: var(--accent-deep);
+        color: #ffffff;
+      }
+
+      .tour-viewport.is-detail-mode .dock-btn.is-active {
+        background-color: var(--accent-sage);
+        color: #ffffff;
+      }
+
+      /* Right Slide-Over Drawer for PSB */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 110;
+        background-color: rgba(16, 22, 18, 0.52);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .drawer-backdrop[hidden] {
+        display: none;
+      }
+
+      .drawer-panel {
+        width: min(100vw, 460px);
+        height: 100%;
+        overflow-y: auto;
+        background-color: #faf8f3;
+        color: var(--text-primary);
+        border-left: 1px solid rgba(30, 30, 30, 0.12);
+        padding: 28px 28px 34px;
+        box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+      }
+
+      .drawer-title {
+        margin: 0 0 6px;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      .drawer-subtitle {
+        margin: 0;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent-sage);
+      }
+
+      .drawer-close {
+        appearance: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid rgba(30, 30, 30, 0.18);
+        background: transparent;
+        color: var(--text-primary);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .drawer-section-heading {
+        margin: 0 0 10px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .flow-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(30, 30, 30, 0.1);
+      }
+
+      .flow-list li {
+        display: flex;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+        font-size: 0.875rem;
+        line-height: 1.48;
+        color: var(--text-secondary);
+      }
+
+      .flow-num {
+        font-weight: 700;
+        color: var(--accent-sage);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .schedule-table th,
+      .schedule-table td {
+        text-align: left;
+        padding: 9px 4px;
+        border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+      }
+
+      .schedule-table th {
+        color: var(--text-secondary);
+        font-weight: 600;
+      }
+
+      .psb-form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field-group label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .field-control {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(30, 30, 30, 0.2);
+        background-color: #ffffff;
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+      }
+
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: 9999px;
+        background-color: var(--accent-sage);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        transition: background-color 180ms var(--ease-out);
+      }
+
+      .btn-whatsapp:hover {
+        background-color: var(--accent-deep);
+      }
+
+      /* Mobile & Portrait Layout */
+      @media (max-width: 760px) {
+        .top-bar {
+          padding: 12px 12px;
+          gap: 8px;
+          align-items: flex-start;
+        }
+
+        .top-left-group {
+          gap: 6px;
+          max-width: calc(100vw - 178px);
+        }
+
+        .brand-lockup {
+          padding: 8px 12px;
+        }
+
+        .brand-title {
+          font-size: 0.82rem;
+          white-space: normal;
+          line-height: 1.2;
+        }
+
+        .back-btn,
+        .ambiance-btn {
+          padding: 7px 11px;
+          font-size: 0.76rem;
+          min-height: 38px;
+        }
+
+        .psb-top-btn {
+          padding: 8px 12px;
+          font-size: 0.76rem;
+          min-height: 40px;
+        }
+
+        .pin-label {
+          padding: 6px 10px;
+          font-size: 0.76rem;
+          gap: 5px;
+        }
+
+        .detail-card {
+          left: 12px;
+          right: 12px;
+          bottom: 78px;
+          width: auto;
+          max-height: 42dvh;
+          overflow-y: auto;
+          padding: 16px;
+          border-radius: 16px;
+        }
+
+        .detail-highlights {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+
+        .floating-dock {
+          bottom: 12px;
+          padding: 4px;
+          gap: 2px;
+        }
+
+        .dock-btn {
+          padding: 7px 7.5px;
+          font-size: 0.7rem;
+          min-height: 36px;
+        }
+
+        .drawer-panel {
+          padding: 22px 18px 28px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pin-radar,
+        .pin-radar-secondary {
+          animation: none;
+          opacity: 0.25;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Layar Pembuka (Cinematic Preloader) -->
+    <div class="preloader" id="preloader" aria-live="polite">
+      <div class="preloader-inner">
+        <div class="preloader-calligraphy" aria-hidden="true">نور الهجرة</div>
+        <h2 class="preloader-title">Pondok Pesantren Modern Nurul Hijrah — Kampung Dukuh, Jakarta Timur</h2>
+        <div class="preloader-track">
+          <div class="preloader-fill" id="preloader-fill"></div>
+        </div>
+        <div class="preloader-meta">
+          <span>Mempersiapkan Tur Virtual Kampus</span>
+          <span id="preloader-percent">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tour-viewport" id="tour-viewport">
+      <!-- Partikel Cahaya Halus -->
+      <canvas class="dust-canvas" id="dust-canvas" aria-hidden="true"></canvas>
+
+      <!-- Warm Light Flare Portal Transition Overlay -->
+      <div class="light-flare" id="light-flare" aria-hidden="true"></div>
+
+      <!-- Header Atas -->
+      <header class="top-bar">
+        <div class="top-left-group">
+          <a href="#kampus" class="brand-lockup" id="brand-lockup">
+            <span class="brand-title">Pondok Pesantren Modern Nurul Hijrah</span>
+          </a>
+
+          <button type="button" class="back-btn" id="back-to-campus-btn" hidden>
+            ← Kembali ke Halaman Utama
+          </button>
+
+          <button
+            type="button"
+            class="ambiance-btn"
+            id="ambiance-toggle-btn"
+            aria-pressed="false"
+            hidden
+          >
+            <span id="ambiance-label">Suasana Pagi</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="psb-top-btn"
+          id="open-psb-btn"
+          aria-haspopup="dialog"
+        >
+          Info PSB &amp; Kontak
+        </button>
+      </header>
+
+      <!-- 2. Peta Kampus Utama dengan Paralaks 3D -->
+      <section
+        class="campus-stage"
+        id="campus-stage"
+        aria-label="Halaman Utama Pondok Pesantren Modern Nurul Hijrah"
+      >
+        <div class="campus-zoom-wrapper" id="campus-zoom-wrapper">
+          <div class="campus-parallax" id="campus-parallax">
+            <div class="campus-frame" id="campus-frame">
+              <img
+                src="kampus-utama.jpg"
+                alt="Kampus Utama Pondok Pesantren Modern Nurul Hijrah Kampung Dukuh Jakarta Timur"
+                class="campus-image"
+                id="campus-image"
+                referrerpolicy="no-referrer"
+              />
+              <div class="hotspot-layer" id="hotspot-layer"></div>
+            </div>
+          </div>
+        </div>
+        <div class="campus-vignette" aria-hidden="true"></div>
+      </section>
+
+      <!-- Tooltip Hover Preview Melayang -->
+      <div class="hover-tooltip" id="hover-tooltip" role="status" aria-hidden="true">
+        <img src="" alt="" class="tooltip-thumb" id="tooltip-thumb" referrerpolicy="no-referrer" />
+        <p class="tooltip-title" id="tooltip-title"></p>
+        <p class="tooltip-copy" id="tooltip-copy"></p>
+      </div>
+
+      <!-- 4 & 5. Tampilan Dalam Ruangan (Sub-Hotspot + Suasana + Kartu Kaca Buram) -->
+      <section
+        class="detail-view"
+        id="detail-view"
+        aria-label="Tampilan Detail Ruangan Kampus"
+        aria-hidden="true"
+      >
+        <div class="detail-parallax" id="detail-parallax">
+          <div class="detail-frame" id="detail-frame">
+            <img
+              src=""
+              alt=""
+              class="detail-image"
+              id="detail-image"
+              referrerpolicy="no-referrer"
+            />
+            <div class="subhotspot-layer" id="subhotspot-layer"></div>
+          </div>
+        </div>
+        <div class="night-ambiance-overlay" aria-hidden="true"></div>
+        <div class="detail-scrim" aria-hidden="true"></div>
+
+        <!-- Gelembung Info Sub-Hotspot -->
+        <div
+          class="subhotspot-bubble"
+          id="subhotspot-bubble"
+          role="region"
+          aria-live="polite"
+          hidden
+        >
+          <div class="bubble-header">
+            <h3 class="bubble-title" id="bubble-title"></h3>
+            <button
+              type="button"
+              class="bubble-close"
+              id="bubble-close-btn"
+              aria-label="Tutup info titik ruangan"
+            >
+              ×
+            </button>
+          </div>
+          <p class="bubble-copy" id="bubble-copy"></p>
+        </div>
+
+        <!-- Kartu Informasi Kaca Buram -->
+        <article class="detail-card" id="detail-card">
+          <p class="detail-kicker st-item" id="detail-kicker"></p>
+          <h1 class="detail-title st-item" id="detail-title"></h1>
+          <p class="detail-desc st-item" id="detail-desc"></p>
+          <ul class="detail-highlights st-item" id="detail-highlights"></ul>
+        </article>
+      </section>
+
+      <!-- 6. Bilah Navigasi Bawah Melayang (Floating Dock) -->
+      <nav class="floating-dock" id="floating-dock" aria-label="Navigasi cepat lokasi kampus">
+        <button type="button" class="dock-btn is-active" data-dock-target="kampus">
+          Halaman Utama
+        </button>
+        <button type="button" class="dock-btn" data-dock-target="asrama">
+          Asrama
+        </button>
+        <button type="button" class="dock-btn" data-dock-target="masjid">
+          Masjid
+        </button>
+        <button type="button" class="dock-btn" data-dock-target="madrasah">
+          Madrasah
+        </button>
+        <button type="button" class="dock-btn" data-dock-target="lapangan">
+          Lapangan
+        </button>
+      </nav>
+    </div>
+
+    <!-- 6b. Slide-Over Drawer Info PSB & Kontak -->
+    <div
+      class="drawer-backdrop"
+      id="psb-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="psb-drawer-title"
+      hidden
+    >
+      <div class="drawer-panel" id="psb-drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <h2 class="drawer-title" id="psb-drawer-title">
+              Info PSB &amp; Kontak Resmi
+            </h2>
+            <p class="drawer-subtitle">
+              Pondok Pesantren Modern Nurul Hijrah · MTs &amp; MA
+            </p>
+          </div>
+          <button
+            type="button"
+            class="drawer-close"
+            id="close-psb-drawer-btn"
+            aria-label="Tutup panel info PSB dan kontak"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <section>
+          <h3 class="drawer-section-heading">Profil Pengasuh &amp; Program Utama</h3>
+          <ol class="flow-list">
+            <li>
+              <span class="flow-num">Pengasuh</span>
+              <span><strong>K.H. Abu Hanifah Thoyyib</strong> — Pengasuh Pondok Pesantren Modern Nurul Hijrah.</span>
+            </li>
+            <li>
+              <span class="flow-num">Program</span>
+              <span>Kurikulum Terpadu (Kemenag &amp; Kemendikbud) jenjang MTs &amp; MA, Tahfidz Al-Qur'an, dan Pembiasaan Bahasa Arab &amp; Inggris.</span>
+            </li>
+            <li>
+              <span class="flow-num">Kitab</span>
+              <span>Kajian Kitab Kuning Salafi (<em>Nashoihud Diniyyah</em>) dan Ta'lim Rutin Ahad Pagi bersama pengasuh.</span>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h3 class="drawer-section-heading">Alamat &amp; Kontak Resmi</h3>
+          <table class="schedule-table">
+            <tbody>
+              <tr>
+                <th>Alamat</th>
+                <td>Jl. Penggilingan Baru I Dalam No. 43 / III, RT.11/RW.04, Kel. Dukuh (Kampung Dukuh), Kec. Kramat Jati, Jakarta Timur 13550</td>
+              </tr>
+              <tr>
+                <th>WhatsApp</th>
+                <td>0878-7505-6695</td>
+              </tr>
+              <tr>
+                <th>Telp</th>
+                <td>(021) 87780218</td>
+              </tr>
+              <tr>
+                <th>Email</th>
+                <td>ppnurulhijrah@gmail.com</td>
+              </tr>
+              <tr>
+                <th>Instagram</th>
+                <td>@ponpes_nurulhijrah</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="psb-form-stack">
+          <div class="field-group">
+            <label for="psb-student-name">Nama Calon Santri (opsional)</label>
+            <input
+              type="text"
+              id="psb-student-name"
+              class="field-control"
+              placeholder="Contoh: Ahmad Fauzan"
+            />
+          </div>
+          <div class="field-group">
+            <label for="psb-education-level">Pilihan Jenjang</label>
+            <select id="psb-education-level" class="field-control">
+              <option value="MTs Nurul Hijrah">MTs Nurul Hijrah</option>
+              <option value="MA Nurul Hijrah">MA Nurul Hijrah</option>
+            </select>
+          </div>
+          <a
+            href="https://wa.me/6287875056695"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+            id="psb-whatsapp-link"
+          >
+            <span>Hubungi WhatsApp 0878-7505-6695</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4.16699 10H15.8337M15.8337 10L10.8337 5M15.8337 10L10.8337 15"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        /**
+         * ====================================================================
+         * KONFIGURASI KOORDINAT PIN UTAMA & SUB-HOTSPOT RUANGAN
+         * ====================================================================
+         * Sesuaikan nilai `x` dan `y` (persentase) agar pas dengan foto
+         * kampus dan foto ruangan asli Anda.
+         */
+        const PIN_LOCATIONS = [
+          {
+            id: 'asrama',
+            number: '01',
+            pinLabel: 'Asrama Santri',
+            detailTitle: 'Asrama Santri & Lingkungan Mukim',
+            kicker: 'Zona 01 · Pembinaan Adab & Kemandirian',
+            x: '18%',
+            y: '31%',
+            labelSide: 'right',
+            image: 'detail-asrama.jpg',
+            hoverSummary: 'Kamar santri bersih dengan ranjang kayu tingkat, sprei putih-sage & meja belajar.',
+            description:
+              'Kamar santri bersih dan tertata rapi dengan ranjang kayu tingkat, sprei putih-hijau sage, meja belajar pribadi, serta pembinaan adab dan kemandirian santri selama 24 jam dan kantin higienis.',
+            highlights: [
+              'Ranjang kayu tingkat & sprei rapi',
+              'Pembinaan adab & kemandirian 24 jam',
+              'Pembiasaan Bahasa Arab & Inggris',
+              'Kantin pesantren sehat & higienis',
+            ],
+            subHotspots: [
+              {
+                id: 'asrama-belajar',
+                label: 'Meja Belajar & Kitab',
+                x: '24%',
+                y: '36%',
+                summary:
+                  'Meja belajar kayu di bawah cahaya pagi jendela asrama untuk muthala’ah malam dan muroja’ah hafalan.',
+              },
+              {
+                id: 'asrama-istirahat',
+                label: 'Ranjang Tingkat & Lemari',
+                x: '66%',
+                y: '41%',
+                summary:
+                  'Ranjang kayu tingkat putih-sage yang bersih dengan pengawasan ketertiban oleh musyrif kamar 24 jam.',
+              },
+            ],
+          },
+          {
+            id: 'masjid',
+            number: '02',
+            pinLabel: 'Masjid & Majelis Kitab',
+            detailTitle: 'Masjid & Pendopo Majelis Kitab',
+            kicker: 'Zona 02 · Ibadah, Tahfidz & Kajian Salafi',
+            x: '76%',
+            y: '55%',
+            labelSide: 'left',
+            image: 'detail-masjid.jpg',
+            hoverSummary: "Pusat salat berjamaah, Tahfidz Al-Qur'an, Nashoihud Diniyyah & Ta'lim Ahad Pagi.",
+            description:
+              "Pusat salat berjamaah, Tahfidz Al-Qur'an, kajian Kitab Kuning Salafi (seperti kitab Nashoihud Diniyyah) di atas rehal kayu, serta Ta'lim Rutin Ahad Pagi bersama K.H. Abu Hanifah Thoyyib.",
+            highlights: [
+              'Salat berjamaah & karpet masjid nyaman',
+              "Munaqosah Tahfidz Al-Qur'an",
+              'Kajian kitab kuning Nashoihud Diniyyah',
+              "Ta'lim Rutin Ahad Pagi K.H. Abu Hanifah Thoyyib",
+            ],
+            subHotspots: [
+              {
+                id: 'masjid-tahfidz',
+                label: 'Rehal Al-Qur’an & Kitab Kuning',
+                x: '36%',
+                y: '42%',
+                summary:
+                  'Meja kayu rendah (rehal) berisi Al-Qur’an dan kitab kuning Nashoihud Diniyyah untuk halaqah tahfidz dan ngaji bandongan.',
+              },
+              {
+                id: 'masjid-mihrab',
+                label: "Mimbar Ta'lim Ahad Pagi",
+                x: '64%',
+                y: '34%',
+                summary:
+                  "Mimbar kayu majelis tempat K.H. Abu Hanifah Thoyyib menyampaikan kajian Ta'lim Rutin Ahad Pagi.",
+              },
+            ],
+          },
+          {
+            id: 'madrasah',
+            number: '03',
+            pinLabel: 'Gedung MTs / MA & Lab',
+            detailTitle: 'Gedung MTs / MA Nurul Hijrah & Lab',
+            kicker: 'Zona 03 · Kurikulum Terpadu Kemenag & Kemendikbud',
+            x: '44%',
+            y: '41%',
+            labelSide: 'right',
+            image: 'detail-kelas.jpg',
+            hoverSummary: 'Kelas MTs & MA rapi dengan meja kayu, papan tulis, rak buku, dan lab praktikum.',
+            description:
+              'Gedung 3 lantai MTs & MA Nurul Hijrah dengan kelas rapi, papan tulis, rak buku perpustakaan, serta laboratorium praktikum yang memadukan Kurikulum Terpadu (Kemenag & Kemendikbud) dan pembiasaan bahasa.',
+            highlights: [
+              'Kurikulum Terpadu Kemenag & Kemendikbud',
+              'Kelas MTs & MA nyaman terakreditasi',
+              'Perpustakaan & rak literasi santri',
+              'Laboratorium praktikum & bahasa',
+            ],
+            subHotspots: [
+              {
+                id: 'kelas-proyektor',
+                label: 'Papan Tulis & Proyektor Digital',
+                x: '32%',
+                y: '34%',
+                summary:
+                  'Sarana pembelajaran terpadu sains, studi keislaman Kemenag, dan pembiasaan Bahasa Arab & Inggris.',
+              },
+              {
+                id: 'kelas-perpus',
+                label: 'Rak Buku & Lab Praktikum',
+                x: '70%',
+                y: '40%',
+                summary:
+                  'Rak literatur terstruktur dan fasilitas laboratorium praktikum untuk mendukung capaian akademik MTs & MA.',
+              },
+            ],
+          },
+          {
+            id: 'lapangan',
+            number: '04',
+            pinLabel: 'Pendopo & Lapangan Olahraga',
+            detailTitle: 'Pendopo & Lapangan Olahraga Santri',
+            kicker: 'Zona 04 · Halaman Paving Block & Ekstrakurikuler',
+            x: '45%',
+            y: '72%',
+            labelSide: 'right',
+            image: 'detail-lapangan.jpg',
+            hoverSummary: 'Halaman paving block & lapangan olahraga santri dengan pendopo genteng cokelat.',
+            description:
+              'Area halaman paving block luas & lapangan olahraga di tengah kompleks gedung putih-hijau dan pendopo beratap genteng cokelat untuk Futsal, Basket, Handball, Karate, Pramuka, seni islami, dan Festival Nurul Hijrah.',
+            highlights: [
+              'Futsal, Basket & Handball santri',
+              'Karate, Pramuka & bela diri',
+              'Pendopo kegiatan & seni islami',
+              'Gelaran tahunan Festival Nurul Hijrah',
+            ],
+            subHotspots: [
+              {
+                id: 'lapangan-arena',
+                label: 'Lapangan Futsal & Basket',
+                x: '38%',
+                y: '43%',
+                summary:
+                  'Lapangan paving block di halaman utama untuk latihan Futsal, Basket, Handball, serta lomba pekan olahraga santri.',
+              },
+              {
+                id: 'lapangan-ekskul',
+                label: 'Pendopo Kayu & Ekskul',
+                x: '76%',
+                y: '34%',
+                summary:
+                  'Pendopo atap genteng cokelat untuk latihan Karate, Pramuka, hadrah seni islami, dan pentas Festival Nurul Hijrah.',
+              },
+            ],
+          },
+        ];
+
+        const ADMIN_WHATSAPP = '6287875056695';
+
+        const preloader = document.getElementById('preloader');
+        const preloaderFill = document.getElementById('preloader-fill');
+        const preloaderPercent = document.getElementById('preloader-percent');
+
+        const tourViewport = document.getElementById('tour-viewport');
+        const lightFlare = document.getElementById('light-flare');
+        const brandLockup = document.getElementById('brand-lockup');
+        const backToCampusBtn = document.getElementById('back-to-campus-btn');
+        const ambianceToggleBtn = document.getElementById('ambiance-toggle-btn');
+        const ambianceLabel = document.getElementById('ambiance-label');
+        const openPsbBtn = document.getElementById('open-psb-btn');
+
+        const campusStage = document.getElementById('campus-stage');
+        const campusZoomWrapper = document.getElementById('campus-zoom-wrapper');
+        const campusParallax = document.getElementById('campus-parallax');
+        const campusFrame = document.getElementById('campus-frame');
+        const campusImage = document.getElementById('campus-image');
+        const hotspotLayer = document.getElementById('hotspot-layer');
+
+        const hoverTooltip = document.getElementById('hover-tooltip');
+        const tooltipThumb = document.getElementById('tooltip-thumb');
+        const tooltipTitle = document.getElementById('tooltip-title');
+        const tooltipCopy = document.getElementById('tooltip-copy');
+
+        const detailView = document.getElementById('detail-view');
+        const detailParallax = document.getElementById('detail-parallax');
+        const detailFrame = document.getElementById('detail-frame');
+        const detailImage = document.getElementById('detail-image');
+        const subhotspotLayer = document.getElementById('subhotspot-layer');
+        const subhotspotBubble = document.getElementById('subhotspot-bubble');
+        const bubbleTitle = document.getElementById('bubble-title');
+        const bubbleCopy = document.getElementById('bubble-copy');
+        const bubbleCloseBtn = document.getElementById('bubble-close-btn');
+
+        const detailCard = document.getElementById('detail-card');
+        const detailKicker = document.getElementById('detail-kicker');
+        const detailTitle = document.getElementById('detail-title');
+        const detailDesc = document.getElementById('detail-desc');
+        const detailHighlights = document.getElementById('detail-highlights');
+
+        const dockButtons = Array.from(document.querySelectorAll('.dock-btn'));
+        const psbDrawer = document.getElementById('psb-drawer');
+        const psbDrawerPanel = document.getElementById('psb-drawer-panel');
+        const closePsbDrawerBtn = document.getElementById('close-psb-drawer-btn');
+        const studentNameInput = document.getElementById('psb-student-name');
+        const levelSelect = document.getElementById('psb-education-level');
+        const waLink = document.getElementById('psb-whatsapp-link');
+
+        let activeLocation = null;
+        let isDetailOpen = false;
+        let isTransitioning = false;
+        let isNightMode = false;
+        let campusMetrics = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+        let lastTriggerEl = null;
+
+        function prefersReducedMotion() {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function shouldSkipPreloader() {
+          return new URLSearchParams(window.location.search).get('autostart') === '1';
+        }
+
+        /* ==============================================================
+           1. PRELOADER CURTAIN REVEAL
+           ============================================================== */
+        function runPreloader() {
+          if (shouldSkipPreloader() || prefersReducedMotion() || typeof window.gsap === 'undefined') {
+            preloader.hidden = true;
+            return;
+          }
+
+          const counter = { val: 0 };
+          const tl = window.gsap.timeline({
+            onComplete: function () {
+              preloader.hidden = true;
+            },
+          });
+
+          tl.to(counter, {
+            val: 100,
+            duration: 0.9,
+            ease: 'power2.out',
+            onUpdate: function () {
+              const pct = Math.round(counter.val);
+              preloaderFill.style.width = pct + '%';
+              preloaderPercent.textContent = pct + '%';
+            },
+          }).to(preloader, {
+            yPercent: -100,
+            duration: 0.72,
+            ease: 'expo.inOut',
+            delay: 0.12,
+          });
+        }
+
+        /* ==============================================================
+           2. PROPORTIONAL FRAME MATH (CAMPUS & DETAIL)
+           ============================================================== */
+        function computeCoverMetrics(natW, natH) {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const coverScale = Math.max(vw / (natW || 1024), vh / (natH || 1024));
+          const renderedW = (natW || 1024) * coverScale;
+          const renderedH = (natH || 1024) * coverScale;
+          return {
+            width: renderedW,
+            height: renderedH,
+            left: (vw - renderedW) / 2,
+            top: (vh - renderedH) / 2,
+          };
+        }
+
+        function syncCampusFrame() {
+          campusMetrics = computeCoverMetrics(campusImage.naturalWidth || 1344, campusImage.naturalHeight || 768);
+          campusFrame.style.width = campusMetrics.width + 'px';
+          campusFrame.style.height = campusMetrics.height + 'px';
+          campusFrame.style.left = campusMetrics.left + 'px';
+          campusFrame.style.top = campusMetrics.top + 'px';
+          clampHotspotPinsToViewport();
+          clampPinLabelsToViewport();
+        }
+
+        function clampHotspotPinsToViewport() {
+          const vw = window.innerWidth;
+          const pins = hotspotLayer.querySelectorAll('.hotspot-pin');
+          pins.forEach(function (pin) {
+            const basePct = parseFloat(pin.dataset.baseX || pin.style.left || '50');
+            const rawScreenX = campusMetrics.left + (basePct / 100) * campusMetrics.width;
+            const pad = 34;
+            const clampedScreenX = Math.max(pad, Math.min(vw - pad, rawScreenX));
+            const adjustedPct = ((clampedScreenX - campusMetrics.left) / campusMetrics.width) * 100;
+            pin.style.left = adjustedPct.toFixed(3) + '%';
+          });
+        }
+
+        function syncDetailFrame() {
+          const metrics = computeCoverMetrics(detailImage.naturalWidth || 1344, detailImage.naturalHeight || 768);
+          detailFrame.style.width = metrics.width + 'px';
+          detailFrame.style.height = metrics.height + 'px';
+          detailFrame.style.left = metrics.left + 'px';
+          detailFrame.style.top = metrics.top + 'px';
+          clampSubHotspotsToViewport();
+        }
+
+        function clampSubHotspotsToViewport() {
+          const vw = window.innerWidth;
+          const pins = subhotspotLayer.querySelectorAll('.subhotspot-pin');
+          pins.forEach(function (pin) {
+            pin.style.marginLeft = '';
+            const rect = pin.getBoundingClientRect();
+            const pad = 12;
+            if (rect.right > vw - pad) {
+              pin.style.marginLeft = vw - pad - rect.right + 'px';
+            } else if (rect.left < pad) {
+              pin.style.marginLeft = pad - rect.left + 'px';
+            }
+          });
+        }
+
+        function clampPinLabelsToViewport() {
+          const vw = window.innerWidth;
+          const pins = Array.from(hotspotLayer.querySelectorAll('.hotspot-pin'));
+          pins.forEach(function (pin) {
+            const label = pin.querySelector('.pin-label');
+            pin.style.marginTop = '';
+            if (!label) return;
+            label.style.marginLeft = '';
+            const rect = label.getBoundingClientRect();
+            const pad = 10;
+            if (rect.right > vw - pad) {
+              label.style.marginLeft = vw - pad - rect.right + 'px';
+            } else if (rect.left < pad) {
+              label.style.marginLeft = pad - rect.left + 'px';
+            }
+          });
+
+          // Prevent overlapping pin pills on compact viewports
+          const sorted = pins.slice().sort(function (a, b) {
+            return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+          });
+          for (let i = 1; i < sorted.length; i++) {
+            const prev = sorted[i - 1];
+            const curr = sorted[i];
+            const prevRect = (prev.querySelector('.pin-label') || prev).getBoundingClientRect();
+            const currRect = (curr.querySelector('.pin-label') || curr).getBoundingClientRect();
+            const horizOverlap =
+              currRect.left < prevRect.right + 8 && currRect.right + 8 > prevRect.left;
+            const vertOverlap = currRect.top < prevRect.bottom + 8;
+            if (horizOverlap && vertOverlap) {
+              const shift = prevRect.bottom + 8 - currRect.top;
+              curr.style.marginTop = shift + 'px';
+            }
+          }
+        }
+
+        /* ==============================================================
+           3. 3D DEPTH PARALLAX (MOUSE & DEVICE GYROSCOPE)
+           ============================================================== */
+        function setupParallax() {
+          if (prefersReducedMotion() || typeof window.gsap === 'undefined') return;
+
+          const xCampus = window.gsap.quickTo(campusParallax, 'x', { duration: 0.75, ease: 'power3.out' });
+          const yCampus = window.gsap.quickTo(campusParallax, 'y', { duration: 0.75, ease: 'power3.out' });
+          const rxCampus = window.gsap.quickTo(campusParallax, 'rotationX', { duration: 0.85, ease: 'power3.out' });
+          const ryCampus = window.gsap.quickTo(campusParallax, 'rotationY', { duration: 0.85, ease: 'power3.out' });
+
+          const xDetail = window.gsap.quickTo(detailParallax, 'x', { duration: 0.75, ease: 'power3.out' });
+          const yDetail = window.gsap.quickTo(detailParallax, 'y', { duration: 0.75, ease: 'power3.out' });
+
+          function applyParallax(nx, ny) {
+            // nx, ny in [-1, 1] -> move opposite direction for natural 3D depth
+            xCampus(-nx * 22);
+            yCampus(-ny * 14);
+            rxCampus(ny * 1.4);
+            ryCampus(-nx * 1.4);
+
+            xDetail(-nx * 18);
+            yDetail(-ny * 12);
+          }
+
+          window.addEventListener(
+            'pointermove',
+            function (e) {
+              if (e.pointerType === 'touch') return;
+              const nx = (e.clientX / window.innerWidth) * 2 - 1;
+              const ny = (e.clientY / window.innerHeight) * 2 - 1;
+              applyParallax(nx, ny);
+            },
+            { passive: true }
+          );
+
+          window.addEventListener(
+            'deviceorientation',
+            function (e) {
+              if (e.gamma === null || e.beta === null) return;
+              const nx = Math.max(-1, Math.min(1, e.gamma / 30));
+              const ny = Math.max(-1, Math.min(1, (e.beta - 35) / 30));
+              applyParallax(nx, ny);
+            },
+            { passive: true }
+          );
+        }
+
+        /* ==============================================================
+           4. FLOATING WARM DUST / LIGHT MOTES (LIGHTWEIGHT CANVAS)
+           ============================================================== */
+        function setupDustParticles() {
+          const canvas = document.getElementById('dust-canvas');
+          if (!canvas || prefersReducedMotion()) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          const COUNT = 34;
+          const motes = [];
+          let rafId = null;
+
+          function resizeCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.floor(window.innerWidth * dpr);
+            canvas.height = Math.floor(window.innerHeight * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          function initMotes() {
+            motes.length = 0;
+            for (let i = 0; i < COUNT; i++) {
+              motes.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: 1.2 + Math.random() * 2.4,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: -0.14 - Math.random() * 0.24,
+                alpha: 0.22 + Math.random() * 0.42,
+              });
+            }
+          }
+
+          function renderFrame() {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            for (let i = 0; i < motes.length; i++) {
+              const m = motes[i];
+              m.x += m.vx;
+              m.y += m.vy;
+              if (m.y < -10) {
+                m.y = window.innerHeight + 10;
+                m.x = Math.random() * window.innerWidth;
+              }
+              if (m.x < -10) m.x = window.innerWidth + 10;
+              if (m.x > window.innerWidth + 10) m.x = -10;
+
+              ctx.beginPath();
+              ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(255, 246, 224, ' + m.alpha + ')';
+              ctx.fill();
+            }
+            rafId = window.requestAnimationFrame(renderFrame);
+          }
+
+          resizeCanvas();
+          initMotes();
+          rafId = window.requestAnimationFrame(renderFrame);
+
+          window.addEventListener('resize', resizeCanvas, { passive: true });
+          document.addEventListener('visibilitychange', function () {
+            if (document.hidden && rafId) {
+              window.cancelAnimationFrame(rafId);
+              rafId = null;
+            } else if (!document.hidden && !rafId) {
+              rafId = window.requestAnimationFrame(renderFrame);
+            }
+          });
+        }
+
+        /* ==============================================================
+           5. HOVER PREVIEW TOOLTIP & HOTSPOTS
+           ============================================================== */
+        function showHoverTooltip(pinEl, loc) {
+          if (isDetailOpen || isTransitioning) return;
+          tooltipThumb.src = loc.image;
+          tooltipThumb.alt = loc.detailTitle;
+          tooltipTitle.textContent = loc.pinLabel;
+          tooltipCopy.textContent = loc.hoverSummary;
+
+          const pinRect = pinEl.getBoundingClientRect();
+          const labelEl = pinEl.querySelector('.pin-label');
+          const labelRect = labelEl ? labelEl.getBoundingClientRect() : pinRect;
+          const rect = {
+            left: Math.min(pinRect.left, labelRect.left),
+            right: Math.max(pinRect.right, labelRect.right),
+            top: Math.min(pinRect.top, labelRect.top),
+            bottom: Math.max(pinRect.bottom, labelRect.bottom),
+            height:
+              Math.max(pinRect.bottom, labelRect.bottom) - Math.min(pinRect.top, labelRect.top),
+          };
+          const tipW = 268;
+          const tipH = 228;
+          const margin = 16;
+
+          const canFitRight = rect.right + margin + tipW <= window.innerWidth - 14;
+          const canFitLeft = rect.left - margin - tipW >= 14;
+
+          let left;
+          let top = rect.top + rect.height / 2 - tipH / 2;
+
+          if (canFitRight) {
+            left = rect.right + margin;
+          } else if (canFitLeft) {
+            left = rect.left - tipW - margin;
+          } else {
+            left = Math.max(14, Math.min(window.innerWidth - tipW - 14, rect.left));
+            top =
+              rect.top - tipH - 12 >= 76
+                ? rect.top - tipH - 12
+                : rect.bottom + 12;
+          }
+
+          top = Math.max(76, Math.min(window.innerHeight - tipH - 78, top));
+
+          hoverTooltip.style.left = left + 'px';
+          hoverTooltip.style.top = top + 'px';
+          hoverTooltip.classList.add('is-visible');
+          hoverTooltip.setAttribute('aria-hidden', 'false');
+
+          if (typeof window.gsap !== 'undefined' && !prefersReducedMotion()) {
+            window.gsap.killTweensOf(hoverTooltip);
+            window.gsap.fromTo(
+              hoverTooltip,
+              { opacity: 0, y: 10, scale: 0.96 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out' }
+            );
+          } else {
+            hoverTooltip.style.opacity = '1';
+          }
+        }
+
+        function hideHoverTooltip() {
+          hoverTooltip.setAttribute('aria-hidden', 'true');
+          if (typeof window.gsap !== 'undefined' && !prefersReducedMotion()) {
+            window.gsap.to(hoverTooltip, {
+              opacity: 0,
+              y: 6,
+              duration: 0.18,
+              ease: 'power2.in',
+              onComplete: function () {
+                hoverTooltip.classList.remove('is-visible');
+              },
+            });
+          } else {
+            hoverTooltip.style.opacity = '0';
+            hoverTooltip.classList.remove('is-visible');
+          }
+        }
+
+        function createHotspots() {
+          hotspotLayer.innerHTML = '';
+          PIN_LOCATIONS.forEach(function (loc) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hotspot-pin' + (loc.labelSide === 'left' ? ' label-left' : '');
+            btn.dataset.baseX = loc.x;
+            btn.dataset.labelSide = loc.labelSide || 'right';
+            btn.style.left = loc.x;
+            btn.style.top = loc.y;
+            btn.setAttribute('data-location-id', loc.id);
+            btn.setAttribute('aria-label', 'Masuk ke ' + loc.pinLabel);
+
+            btn.innerHTML =
+              '<span class="pin-node" aria-hidden="true">' +
+              '  <span class="pin-radar"></span>' +
+              '  <span class="pin-radar-secondary"></span>' +
+              '  <span class="pin-core"></span>' +
+              '</span>' +
+              '<span class="pin-label">' +
+              '  <span class="pin-num">' + loc.number + '</span>' +
+              '  <span>' + loc.pinLabel + '</span>' +
+              '</span>';
+
+            btn.addEventListener('pointerenter', function (e) {
+              if (e.pointerType !== 'touch') showHoverTooltip(btn, loc);
+            });
+            btn.addEventListener('pointerleave', hideHoverTooltip);
+            btn.addEventListener('focus', function () {
+              showHoverTooltip(btn, loc);
+            });
+            btn.addEventListener('blur', hideHoverTooltip);
+            btn.addEventListener('click', function () {
+              hideHoverTooltip();
+              enterLocation(loc);
+            });
+
+            hotspotLayer.appendChild(btn);
+          });
+          clampHotspotPinsToViewport();
+          clampPinLabelsToViewport();
+        }
+
+        /* ==============================================================
+           6. INTERIOR DETAIL VIEW, SUB-HOTSPOTS & STAGGERED CARD
+           ============================================================== */
+        function closeSubHotspotBubble() {
+          subhotspotBubble.hidden = true;
+          subhotspotLayer.querySelectorAll('.subhotspot-pin').forEach(function (el) {
+            el.classList.remove('is-selected');
+            el.setAttribute('aria-expanded', 'false');
+          });
+        }
+
+        function openSubHotspotBubble(btn, spot) {
+          closeSubHotspotBubble();
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-expanded', 'true');
+
+          bubbleTitle.textContent = spot.label;
+          bubbleCopy.textContent = spot.summary;
+          subhotspotBubble.hidden = false;
+
+          const rect = btn.getBoundingClientRect();
+          const bRect = subhotspotBubble.getBoundingClientRect();
+          const left = Math.max(
+            14,
+            Math.min(window.innerWidth - bRect.width - 14, rect.left + rect.width / 2 - bRect.width / 2)
+          );
+          let top = rect.top - bRect.height - 12;
+          if (top < 74) top = rect.bottom + 12;
+
+          subhotspotBubble.style.left = left + 'px';
+          subhotspotBubble.style.top = top + 'px';
+
+          if (typeof window.gsap !== 'undefined' && !prefersReducedMotion()) {
+            window.gsap.fromTo(
+              subhotspotBubble,
+              { opacity: 0, y: 8, scale: 0.96 },
+              { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: 'power3.out' }
+            );
+          }
+        }
+
+        function renderDetailContent(loc) {
+          closeSubHotspotBubble();
+          detailKicker.textContent = loc.kicker;
+          detailTitle.textContent = loc.detailTitle;
+          detailDesc.textContent = loc.description;
+
+          detailImage.src = loc.image;
+          detailImage.alt = loc.detailTitle + ' — Pondok Pesantren Modern Nurul Hijrah';
+
+          detailHighlights.innerHTML = '';
+          loc.highlights.forEach(function (text) {
+            const li = document.createElement('li');
+            li.innerHTML =
+              '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+              '  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+              '</svg>';
+            const span = document.createElement('span');
+            span.textContent = text;
+            li.appendChild(span);
+            detailHighlights.appendChild(li);
+          });
+
+          subhotspotLayer.innerHTML = '';
+          loc.subHotspots.forEach(function (spot) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'subhotspot-pin';
+            btn.style.left = spot.x;
+            btn.style.top = spot.y;
+            btn.setAttribute('data-subhotspot-id', spot.id);
+            btn.setAttribute('aria-expanded', 'false');
+            btn.innerHTML =
+              '<span class="subhotspot-dot" aria-hidden="true"></span>' +
+              '<span>' + spot.label + '</span>';
+
+            btn.addEventListener('click', function () {
+              if (btn.classList.contains('is-selected')) {
+                closeSubHotspotBubble();
+              } else {
+                openSubHotspotBubble(btn, spot);
+              }
+            });
+
+            subhotspotLayer.appendChild(btn);
+          });
+          clampSubHotspotsToViewport();
+        }
+
+        function updateDockActive(targetId) {
+          dockButtons.forEach(function (btn) {
+            const isCurrent = btn.getAttribute('data-dock-target') === targetId;
+            btn.classList.toggle('is-active', isCurrent);
+            btn.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+          });
+        }
+
+        function getPinViewportOrigin(loc) {
+          const xPct = parseFloat(loc.x) / 100;
+          const yPct = parseFloat(loc.y) / 100;
+          const originX = campusMetrics.left + xPct * campusMetrics.width;
+          const originY = campusMetrics.top + yPct * campusMetrics.height;
+          return originX + 'px ' + originY + 'px';
+        }
+
+        function animateStaggeredCard() {
+          if (typeof window.gsap === 'undefined' || prefersReducedMotion()) return;
+          const staggerItems = detailCard.querySelectorAll('.st-item, .detail-highlights li');
+          window.gsap.fromTo(
+            detailCard,
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.48, ease: 'power3.out' }
+          );
+          window.gsap.fromTo(
+            staggerItems,
+            { y: 12, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.42,
+              stagger: 0.06,
+              delay: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        }
+
+        function enterLocation(loc) {
+          if (isTransitioning) return;
+          if (isDetailOpen && activeLocation && activeLocation.id === loc.id) return;
+
+          const comingFromRoom = isDetailOpen;
+          isTransitioning = true;
+          activeLocation = loc;
+          updateDockActive(loc.id);
+          renderDetailContent(loc);
+
+          tourViewport.classList.add('is-detail-mode');
+          detailView.classList.add('is-open');
+          detailView.setAttribute('aria-hidden', 'false');
+          campusStage.setAttribute('aria-hidden', 'true');
+
+          brandLockup.hidden = true;
+          backToCampusBtn.hidden = false;
+          ambianceToggleBtn.hidden = false;
+
+          if (typeof window.gsap === 'undefined' || prefersReducedMotion()) {
+            campusZoomWrapper.style.opacity = '0';
+            detailView.style.opacity = '1';
+            detailImage.style.transform = 'scale(1.05)';
+            detailImage.style.opacity = '1';
+            isDetailOpen = true;
+            isTransitioning = false;
+            return;
+          }
+
+          window.gsap.killTweensOf([campusZoomWrapper, detailView, detailImage, detailCard, lightFlare]);
+
+          if (comingFromRoom) {
+            // Smooth cross-room portal transition via floating dock
+            window.gsap.set(detailImage, { scale: 1.25, opacity: 0 });
+            const tl = window.gsap.timeline({
+              onComplete: function () {
+                isDetailOpen = true;
+                isTransitioning = false;
+              },
+            });
+            tl.to(lightFlare, { opacity: 0.65, duration: 0.35, ease: 'power2.in' }, 0)
+              .to(lightFlare, { opacity: 0, duration: 0.55, ease: 'power2.out' }, 0.35)
+              .to(detailImage, { scale: 1.05, opacity: 1, duration: 0.85, ease: 'power3.out' }, 0.1)
+              .add(animateStaggeredCard, 0.32);
+            return;
+          }
+
+          // Portal Zoom-In from Main Campus Map (scale 4.0 + warm light flare + blur)
+          const transformOrigin = getPinViewportOrigin(loc);
+          const pinButtons = hotspotLayer.querySelectorAll('.hotspot-pin');
+
+          window.gsap.set(campusZoomWrapper, { transformOrigin: transformOrigin });
+          window.gsap.set(detailView, { opacity: 1 });
+          window.gsap.set(detailImage, { scale: 1.25, opacity: 0 });
+          window.gsap.set(detailCard, { opacity: 0, y: 24 });
+
+          const tl = window.gsap.timeline({
+            onComplete: function () {
+              isDetailOpen = true;
+              isTransitioning = false;
+            },
+          });
+
+          tl.to(pinButtons, { opacity: 0, scale: 0.88, duration: 0.25, ease: 'power2.out' }, 0)
+            .to(
+              campusZoomWrapper,
+              {
+                scale: 4.0,
+                opacity: 0,
+                filter: 'blur(8px)',
+                duration: 1.2,
+                ease: 'expo.inOut',
+              },
+              0
+            )
+            .to(lightFlare, { opacity: 0.85, duration: 0.42, ease: 'power2.in' }, 0.3)
+            .to(lightFlare, { opacity: 0, duration: 0.62, ease: 'power2.out' }, 0.72)
+            .to(
+              detailImage,
+              {
+                scale: 1.05,
+                opacity: 1,
+                duration: 1.0,
+                ease: 'power3.out',
+              },
+              0.44
+            )
+            .add(animateStaggeredCard, 0.78);
+        }
+
+        function exitToCampus() {
+          if (isTransitioning || !isDetailOpen) return;
+          isTransitioning = true;
+          closeSubHotspotBubble();
+          updateDockActive('kampus');
+
+          brandLockup.hidden = false;
+          backToCampusBtn.hidden = true;
+          ambianceToggleBtn.hidden = true;
+          tourViewport.classList.remove('is-detail-mode');
+
+          if (typeof window.gsap === 'undefined' || prefersReducedMotion()) {
+            campusZoomWrapper.style.transform = 'scale(1)';
+            campusZoomWrapper.style.opacity = '1';
+            campusZoomWrapper.style.filter = 'blur(0px)';
+            detailView.classList.remove('is-open');
+            detailView.style.opacity = '0';
+            detailView.setAttribute('aria-hidden', 'true');
+            campusStage.setAttribute('aria-hidden', 'false');
+            isDetailOpen = false;
+            isTransitioning = false;
+            return;
+          }
+
+          const pinButtons = hotspotLayer.querySelectorAll('.hotspot-pin');
+          window.gsap.killTweensOf([campusZoomWrapper, detailView, detailImage, detailCard, lightFlare, pinButtons]);
+
+          const tl = window.gsap.timeline({
+            onComplete: function () {
+              detailView.classList.remove('is-open');
+              detailView.setAttribute('aria-hidden', 'true');
+              campusStage.setAttribute('aria-hidden', 'false');
+              window.gsap.set(campusZoomWrapper, { clearProps: 'filter' });
+              isDetailOpen = false;
+              isTransitioning = false;
+            },
+          });
+
+          tl.to(detailCard, { y: 18, opacity: 0, duration: 0.28, ease: 'power2.in' }, 0)
+            .to(detailImage, { scale: 1.25, opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 0.06)
+            .to(
+              campusZoomWrapper,
+              {
+                scale: 1,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 1.05,
+                ease: 'expo.inOut',
+              },
+              0.14
+            )
+            .to(pinButtons, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.05, ease: 'power2.out' }, 0.78);
+        }
+
+        /* ==============================================================
+           7. DAY / NIGHT AMBIANCE TOGGLE & FLOATING DOCK
+           ============================================================== */
+        function toggleAmbiance() {
+          isNightMode = !isNightMode;
+          detailView.classList.toggle('is-night', isNightMode);
+          ambianceToggleBtn.setAttribute('aria-pressed', isNightMode ? 'true' : 'false');
+          ambianceLabel.textContent = isNightMode ? 'Suasana Malam' : 'Suasana Pagi';
+        }
+
+        dockButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-dock-target');
+            if (target === 'kampus') {
+              if (isDetailOpen) exitToCampus();
+              return;
+            }
+            const loc = PIN_LOCATIONS.find(function (item) {
+              return item.id === target;
+            });
+            if (loc) enterLocation(loc);
+          });
+        });
+
+        /* ==============================================================
+           8. SLIDE-OVER PSB DRAWER & WHATSAPP LINK
+           ============================================================== */
+        function updateWhatsAppHref() {
+          const name = (studentNameInput.value || '').trim();
+          const level = levelSelect.value || 'MTs Nurul Hijrah';
+          const message = name
+            ? "Assalamu'alaikum Admin PSB Pondok Pesantren Modern Nurul Hijrah, saya ingin mendaftarkan calon santri atas nama " +
+              name +
+              ' untuk jenjang ' +
+              level +
+              '.'
+            : "Assalamu'alaikum Admin PSB Pondok Pesantren Modern Nurul Hijrah, saya ingin mendapatkan informasi pendaftaran santri baru untuk jenjang " +
+              level +
+              '.';
+          waLink.href = 'https://wa.me/' + ADMIN_WHATSAPP + '?text=' + encodeURIComponent(message);
+        }
+
+        function openDrawer() {
+          lastTriggerEl = document.activeElement;
+          updateWhatsAppHref();
+          psbDrawer.hidden = false;
+
+          if (typeof window.gsap !== 'undefined' && !prefersReducedMotion()) {
+            window.gsap.fromTo(
+              psbDrawerPanel,
+              { x: '100%' },
+              { x: '0%', duration: 0.38, ease: 'power3.out', clearProps: 'transform' }
+            );
+          }
+          closePsbDrawerBtn.focus();
+        }
+
+        function closeDrawer() {
+          if (typeof window.gsap !== 'undefined' && !prefersReducedMotion()) {
+            window.gsap.to(psbDrawerPanel, {
+              x: '100%',
+              duration: 0.28,
+              ease: 'power2.in',
+              onComplete: function () {
+                psbDrawer.hidden = true;
+                window.gsap.set(psbDrawerPanel, { clearProps: 'transform' });
+                if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+                  lastTriggerEl.focus();
+                }
+              },
+            });
+          } else {
+            psbDrawer.hidden = true;
+            if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+              lastTriggerEl.focus();
+            }
+          }
+        }
+
+        function preloadDetailImages() {
+          PIN_LOCATIONS.forEach(function (loc) {
+            const img = new Image();
+            img.src = loc.image;
+          });
+        }
+
+        campusImage.addEventListener('load', syncCampusFrame);
+        detailImage.addEventListener('load', syncDetailFrame);
+        window.addEventListener('resize', function () {
+          syncCampusFrame();
+          syncDetailFrame();
+          closeSubHotspotBubble();
+        });
+
+        backToCampusBtn.addEventListener('click', exitToCampus);
+        ambianceToggleBtn.addEventListener('click', toggleAmbiance);
+        bubbleCloseBtn.addEventListener('click', closeSubHotspotBubble);
+
+        openPsbBtn.addEventListener('click', openDrawer);
+        closePsbDrawerBtn.addEventListener('click', closeDrawer);
+        psbDrawer.addEventListener('click', function (e) {
+          if (e.target === psbDrawer) closeDrawer();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            if (!psbDrawer.hidden) {
+              closeDrawer();
+            } else if (!subhotspotBubble.hidden) {
+              closeSubHotspotBubble();
+            } else if (isDetailOpen && !isTransitioning) {
+              exitToCampus();
+            }
+          }
+        });
+
+        studentNameInput.addEventListener('input', updateWhatsAppHref);
+        levelSelect.addEventListener('change', updateWhatsAppHref);
+
+        syncCampusFrame();
+        syncDetailFrame();
+        createHotspots();
+        setupParallax();
+        setupDustParticles();
+        preloadDetailImages();
+        runPreloader();
+      })();
+    </script>
+  </body>
+</html>
